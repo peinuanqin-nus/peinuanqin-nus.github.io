@@ -1,0 +1,40 @@
+<div id="academic-palette">
+  <style>
+    #academic-palette {
+      --paper: #FAF9F6; --ink: #303936; --secondary-ink: #616C65;
+      --pine: #41685C; --bronze: #85653E; --rule: #DFE3DB;
+    }
+    #academic-palette .sample { background: var(--paper); color: var(--ink); padding: clamp(20px, 5%, 36px); font: 16px/1.55 Georgia, serif; }
+    #academic-palette h2 { color: var(--ink); font: 400 23px/1.25 Georgia, serif; margin: 0 0 12px; }
+    #academic-palette p { margin: 4px 0; }
+    #academic-palette .item { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 18px; }
+    #academic-palette .meta { color: var(--secondary-ink); font: 14px/1.55 Georgia, serif; }
+    #academic-palette time { margin-right: 10px; }
+    #academic-palette a { color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+    #academic-palette .honor { color: var(--bronze); display: inline-flex; align-items: center; gap: 6px; font: 14px/1.5 Georgia, serif; }
+    #academic-palette .honor svg { width: 14px; height: 14px; }
+    #academic-palette .inks { list-style: none; display: grid; padding: 0; margin: 14px 0 0; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); }
+    #academic-palette li { display: grid; gap: 2px; }
+    #academic-palette .chip { height: 13px; margin-bottom: 3px; border-radius: 2px; }
+    #academic-palette .hex { color: var(--muted-foreground); font-family: monospace; }
+  </style>
+  <section class="sample" aria-label="建议配色在首页中的效果">
+    <h2>Recent News</h2>
+    <p><time class="meta" datetime="2026-07">2026-07</time> Research Achievement Award from NUS Computing</p>
+    <div class="item">
+      <h2>Selected Publications</h2>
+      <p>Designing Computational Tools for Exploring Causal Relationships in Qualitative Data</p>
+      <p class="meta">CHI 2026</p>
+      <p class="honor"><i data-lucide="award" aria-hidden="true"></i> Best Paper Honorable Mention</p>
+      <p><a href="https://doi.org/10.1145/3772318.3791953" target="_blank" rel="noopener noreferrer">Paper ↗</a></p>
+    </div>
+  </section>
+  <ul class="inks text-small" aria-label="首页颜色与用途">
+    <li><span class="chip" style="background:var(--paper)"></span>背景<span class="hex">#FAF9F6</span></li>
+    <li><span class="chip" style="background:var(--ink)"></span>标题与正文<span class="hex">#303936</span></li>
+    <li><span class="chip" style="background:var(--secondary-ink)"></span>日期与作者<span class="hex">#616C65</span></li>
+    <li><span class="chip" style="background:var(--pine)"></span>链接与导航<span class="hex">#41685C</span></li>
+    <li><span class="chip" style="background:var(--bronze)"></span>奖项<span class="hex">#85653E</span></li>
+    <li><span class="chip" style="background:var(--rule)"></span>分割线<span class="hex">#DFE3DB</span></li>
+  </ul>
+</div>

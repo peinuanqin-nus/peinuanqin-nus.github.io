@@ -1,7 +1,7 @@
 <template>
   <div class="portfolio">
-    <button class="skip-link" @click="scrollToSection('profile')">Skip to content</button>
-    <header class="site-header">
+    <button class="skip-link pill-control" @click="scrollToSection('profile')">Skip to content</button>
+    <header ref="header" class="site-header">
       <div class="nav-bar page-width">
         <button class="brand" aria-label="Peinuan Qin, back to profile" @click="scrollToSection('profile')">
           <span>Qin Peinuan</span>
@@ -9,6 +9,7 @@
         <nav aria-label="Main navigation">
           <button
               v-for="section in sections"
+              class="nav-tab"
               :key="section.id"
               :aria-current="activeSection === section.id ? 'location' : null"
               @click="scrollToSection(section.id)"
@@ -18,15 +19,13 @@
     </header>
 
     <main class="page-width">
-      <section id="profile" class="profile-section" aria-label="Profile" tabindex="-1">
+      <section id="profile" class="page-section" aria-label="Profile" tabindex="-1">
         <ProfilePanel />
       </section>
       <section id="recent_news" v-reveal class="page-section" aria-label="Recent News" tabindex="-1">
         <RecentNews />
       </section>
-      <section id="projects" class="page-section" aria-label="Projects" tabindex="-1">
-        <ProjectPanel />
-      </section>
+      <ProjectPanel />
       <section id="collaborators" v-reveal class="page-section" aria-label="Collaborators" tabindex="-1">
         <CollaboratorPanel />
       </section>
@@ -51,23 +50,32 @@ export default {
       sections: [
         { id: 'profile', label: 'Profile' },
         { id: 'recent_news', label: 'Recent News' },
+        { id: 'publications', label: 'Publications' },
         { id: 'projects', label: 'Projects' },
         { id: 'collaborators', label: 'Collaborators' }
       ]
     };
   },
   mounted() {
-    this.sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) this.activeSection = entry.target.id;
-      });
-    }, { rootMargin: '-110px 0px -60% 0px' });
-    this.sections.forEach(({ id }) => this.sectionObserver.observe(document.getElementById(id)));
+    this.updateActiveSection();
+    window.addEventListener('scroll', this.updateActiveSection, { passive: true });
+    window.addEventListener('resize', this.updateActiveSection);
   },
   beforeDestroy() {
-    if (this.sectionObserver) this.sectionObserver.disconnect();
+    window.removeEventListener('scroll', this.updateActiveSection);
+    window.removeEventListener('resize', this.updateActiveSection);
   },
   methods: {
+    updateActiveSection() {
+      const page = document.documentElement;
+      if (window.scrollY > 0 && Math.ceil(window.scrollY + page.clientHeight) >= page.scrollHeight) {
+        this.activeSection = this.sections[this.sections.length - 1].id;
+        return;
+      }
+      const headerBottom = this.$refs.header.getBoundingClientRect().bottom;
+      const section = this.sections.find(({ id }) => document.getElementById(id).getBoundingClientRect().bottom > headerBottom);
+      if (section) this.activeSection = section.id;
+    },
     scrollToSection(id) {
       const section = document.getElementById(id);
       if (!section) return;

@@ -1,17 +1,17 @@
 <template>
-  <div class="news-and-awards section-card">
+  <div class="news-and-awards">
     <div class="news-panel">
       <h2>Recent News</h2>
       <div class="news-scroll" role="region" aria-label="Recent news, scroll for older updates">
         <ol id="news-list" class="news-list updates-list" tabindex="0">
           <li v-for="(news, index) in recentNews" :key="index" class="news-item">
-            <details class="news-details">
-              <summary class="news-summary">
+            <details>
+              <summary class="update-summary">
                 <time :datetime="news.date">{{ news.date }}</time>
-                <span class="news-event">
+                <span class="update-event">
                   <i :class="news.icon" class="news-icon" aria-hidden="true"></i>
-                  <span class="news-overview">{{ news.summary }}</span>
-                  <i class="el-icon-arrow-down news-chevron" aria-hidden="true"></i>
+                  <span class="update-title">{{ news.summary }}</span>
+                  <i class="el-icon-arrow-down update-chevron" aria-hidden="true"></i>
                 </span>
               </summary>
               <div class="news-content" v-html="renderMarkdown(news.content)"></div>
@@ -24,12 +24,17 @@
       <h2>Awards &amp; Honors</h2>
       <ul class="awards-list updates-list" tabindex="0" aria-label="Awards and honors, scroll for more">
         <li v-for="(award, index) in awards" :key="index" class="award-item" :class="'award-' + award.color">
-          <span class="award-year">{{ award.year }}</span>
-          <i :class="award.icon" class="award-icon" aria-hidden="true"></i>
-          <div class="award-copy">
-            <h3>{{ award.title }}</h3>
+          <details>
+            <summary class="update-summary">
+              <time :datetime="award.year">{{ award.year }}</time>
+              <span class="update-event">
+                <i :class="award.icon" class="award-icon" aria-hidden="true"></i>
+                <span class="update-title">{{ award.title }}</span>
+                <i class="el-icon-arrow-down update-chevron" aria-hidden="true"></i>
+              </span>
+            </summary>
             <div class="award-desc" v-html="renderMarkdown(award.description)"></div>
-          </div>
+          </details>
         </li>
       </ul>
     </div>
@@ -62,8 +67,8 @@ export default {
           icon: "el-icon-document-checked",
           summary: "Two papers accepted to CSCW 2026",
           content:
-              "- [first author] [***Alleviating Linguistic and Interactional Anxiety of Non-Native Speakers in Multilingual Communication***](https://doi.org/10.1145/3816899)\n" +
-              "- [first author] [***Leveraging AI for Direct Bystander Intervention Against Cyberbullying***](https://doi.org/10.1145/3816963)"
+              "- [***Alleviating Linguistic and Interactional Anxiety of Non-Native Speakers in Multilingual Communication***](https://doi.org/10.1145/3816899)\n" +
+              "- [***Leveraging AI for Direct Bystander Intervention Against Cyberbullying***](https://doi.org/10.1145/3816963)"
         },
         {
           date: "2026-03",
@@ -75,13 +80,13 @@ export default {
         {
           date: "2026-02",
           icon: "el-icon-document-checked",
-          summary: "Three papers and two posters accepted to CHI 2026",
+          summary: "Five contributions accepted to CHI 2026",
           content:
-              "- [first author] ***AI Personalization Paradox: Reading Highlights for Personalized AI-Assisted Writing Increases Engagement but Undermines Autonomy and Ownership***\n" +
-              "- [first author] ***ChatLearn: Leveraging Non-Native Speaker Communication Challenges as Language Learning Opportunities***\n" +
-              "- [third author] ***Designing Computational Tools for Exploring Causal Relationships in Qualitative Data***\n" +
-              "- [first author, poster] ***ConvScale: Conversational Interviews for Scale-Aligned Measurement***\n" +
-              "- [second author, poster] ***Branchat: A Tree-Structured Interface for Efficient Revisitation in Long-Horizon LLM Conversations***"
+              "- ***AI Personalization Paradox: Reading Highlights for Personalized AI-Assisted Writing Increases Engagement but Undermines Autonomy and Ownership***\n" +
+              "- ***ChatLearn: Leveraging Non-Native Speaker Communication Challenges as Language Learning Opportunities***\n" +
+              "- ***Designing Computational Tools for Exploring Causal Relationships in Qualitative Data***\n" +
+              "- ***ConvScale: Conversational Interviews for Scale-Aligned Measurement***\n" +
+              "- ***Branchat: A Tree-Structured Interface for Efficient Revisitation in Long-Horizon LLM Conversations***"
         },
         // {
         //   date: "2026-01",
@@ -119,23 +124,23 @@ export default {
           icon: "el-icon-document-checked",
           summary: "Two papers accepted to CHI 2025",
           content:
-              "- [first author] Full paper ***Timing Matters: How Using LLMs at Different Timings Influences Writers’ Perceptions and Ideation Outcomes in AI-Assisted Ideation***\n" +
-              "- [fifth author] Contributed to ***Deconstructing Depression Stigma: Integrating AI-driven Data Collection and Analysis with Causal Knowledge Graphs*** (led by Menghan)"
+              "- ***Timing Matters: How Using LLMs at Different Timings Influences Writers’ Perceptions and Ideation Outcomes in AI-Assisted Ideation***\n" +
+              "- ***Deconstructing Depression Stigma: Integrating AI-driven Data Collection and Analysis with Causal Knowledge Graphs***"
         },
         {
           date: "2025-02",
           icon: "el-icon-document-checked",
           summary: "One paper accepted to CSCW 2025",
           content:
-              "- [first author] [***AI-Based Speaking Assistant: Supporting Non-Native Speakers’ Speaking in Real-Time Multilingual Communication***](https://doi.org/10.1145/3757455)"
+              "- [***AI-Based Speaking Assistant: Supporting Non-Native Speakers’ Speaking in Real-Time Multilingual Communication***](https://doi.org/10.1145/3757455)"
         },
         // { date: "2024-12", content: "🎉 [first author] Workshop paper <u>_Empowering Bystanders: Enhancing Direct Intervention in Cyberbullying with EmojiGen_</u> accepted to [**WABF (World Anti-Bullying Forum) 2025**](https://indico2.uis.no/event/49/contributions/1491/)" },
         {
           date: "2024-05",
           icon: "el-icon-document-checked",
-          summary: "One paper accepted to CHI 2024 Late-Breaking Work",
+          summary: "One contribution accepted to CHI 2024",
           content:
-              "- [forth author] ***Mitigating Ageism through Virtual Reality: Intergenerational Collaborative Escape Room Design***"
+              "- ***Mitigating Ageism through Virtual Reality: Intergenerational Collaborative Escape Room Design***"
         }
       ],
       awards: [
@@ -191,30 +196,28 @@ export default {
 </script>
 
 <style scoped>
-.news-and-awards { --updates-list-height: 300px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; }
-h2 { margin-bottom: 24px; }
-.awards-panel { padding-left: 32px; border-left: 1px solid var(--line); }
+.news-and-awards { --updates-list-height: 270px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 52px); }
 ol, ul { list-style: none; padding: 0; margin: 0; }
-.updates-list { height: var(--updates-list-height); overflow-y: auto; padding-right: 10px; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #c8c8c8 transparent; border-radius: 4px; }
+.updates-list { max-height: var(--updates-list-height); overflow-y: auto; padding-right: 6px; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #c8c8c8 transparent; }
 .updates-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .updates-list::-webkit-scrollbar { width: 5px; }
 .updates-list::-webkit-scrollbar-track { background: transparent; }
 .updates-list::-webkit-scrollbar-thumb { background: #c8c8c8; border-radius: 999px; }
 .updates-list::-webkit-scrollbar-thumb:hover { background: #999; }
-.news-item { margin-bottom: 20px; }
-.news-item:last-child { margin-bottom: 0; }
-.news-summary { list-style: none; cursor: pointer; border-radius: 4px; }
-.news-summary::-webkit-details-marker { display: none; }
-.news-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-time, .award-year { color: var(--accent); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-time { display: block; margin-bottom: 6px; }
-.news-event { display: grid; grid-template-columns: 18px minmax(0, 1fr) 12px; gap: 10px; align-items: start; }
+.updates-list > li + li { margin-top: 5px; }
+.update-summary { display: grid; grid-template-columns: 48px minmax(0, 1fr); min-height: 40px; align-items: baseline; gap: 8px; padding-block: 8px; list-style: none; cursor: pointer; }
+.update-summary::-webkit-details-marker { display: none; }
+.update-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+time { color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.update-event { display: grid; grid-template-columns: 16px minmax(0, 1fr) 12px; gap: 8px; align-items: start; }
 .news-icon { color: var(--accent); font-size: 17px; line-height: 1.45; }
-.news-overview { color: var(--text); font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.5; }
-.news-chevron { color: var(--muted); font-size: 12px; line-height: 2; transition: transform 160ms ease; }
-.news-details[open] .news-chevron { transform: rotate(180deg); }
-.news-summary:hover .news-overview { opacity: .72; }
-.news-content { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 10px 22px 0 28px; }
+.update-title { color: var(--text); font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.5; }
+.update-chevron { color: var(--muted); font-size: 12px; line-height: 2; transition: transform 160ms ease; }
+details[open] .update-chevron { transform: rotate(180deg); }
+@media (hover: hover) {
+  .update-summary:hover .update-title { color: var(--accent); }
+}
+.news-content, .award-desc { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 4px 20px 12px 80px; }
 .news-content ::v-deep p { margin: 0 0 8px; }
 .news-content ::v-deep p:last-child { margin-bottom: 0; }
 .news-content ::v-deep ul { list-style: disc; padding-left: 18px; margin: 8px 0 0; }
@@ -225,24 +228,18 @@ time { display: block; margin-bottom: 6px; }
 .news-content ::v-deep em strong { font-weight: 600; }
 .news-content ::v-deep a { color: var(--accent); text-decoration: none; }
 .news-content ::v-deep a:hover { opacity: .72; }
-.award-item { display: grid; grid-template-columns: 38px 28px minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
-.award-item:last-child { margin-bottom: 0; }
-.award-yellow { --award-color: var(--google-yellow); --award-tint: #f4eedc; }
-.award-blue { --award-color: var(--google-blue); --award-tint: #e8effa; }
-.award-green { --award-color: var(--google-green); --award-tint: #e7f0e9; }
-.award-red { --award-color: var(--google-red); --award-tint: #f7eae8; }
-.award-year { padding-top: 3px; color: var(--muted); }
-.award-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--award-color); background: var(--award-tint); font-size: 17px; }
-.award-copy { min-width: 0; }
-h3 { color: var(--award-color); font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.5; margin: 0 0 7px; }
-.award-desc { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.award-yellow { --award-color: var(--google-yellow); }
+.award-blue { --award-color: var(--google-blue); }
+.award-green { --award-color: var(--google-green); }
+.award-red { --award-color: var(--google-red); }
+.award-icon { color: var(--award-color); font-size: 17px; }
 .award-desc ::v-deep p { margin: 0; }
 .award-desc ::v-deep strong { font-weight: 600; }
-@media (max-width: 900px) { .news-and-awards { gap: 28px; } .awards-panel { padding-left: 24px; } }
-@media (max-width: 900px) {
-  .news-and-awards { grid-template-columns: 1fr; gap: 28px; }
-  .awards-panel { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .news-and-awards { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
-@media (max-width: 600px) { .news-and-awards { --updates-list-height: 260px; } }
-@media (prefers-reduced-motion: reduce) { .news-chevron { transition: none; } }
+@media (max-width: 600px) {
+  .news-and-awards { --updates-list-height: 244px; }
+  .news-content, .award-desc { margin-inline: 14px; }
+}
 </style>

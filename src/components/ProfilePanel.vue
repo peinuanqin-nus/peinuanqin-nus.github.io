@@ -3,10 +3,10 @@
     <div class="hero">
       <div class="profile-identity">
         <div class="portrait">
-          <img src="/images/peinuan-960.webp" srcset="/images/peinuan-480.webp 480w, /images/peinuan-960.webp 960w" sizes="(max-width: 600px) 80px, (max-width: 900px) 132px, 150px" width="960" height="1302" alt="Peinuan Qin standing on a city street, with the original streetscape in the background" fetchpriority="high" />
+          <img src="/images/peinuan-960.webp" srcset="/images/peinuan-480.webp 480w, /images/peinuan-960.webp 960w" sizes="(max-width: 600px) 80px, (max-width: 900px) 120px, 144px" width="960" height="1302" alt="Peinuan Qin standing on a city street, with the original streetscape in the background" fetchpriority="high" />
         </div>
         <div class="social-links" aria-label="Social and contact links">
-          <a v-for="link in socialLinks" :key="link.name" :href="link.url" target="_blank" rel="noopener noreferrer" :aria-label="link.name" :title="link.name">
+          <a v-for="link in socialLinks" :key="link.name" :href="link.url" target="_blank" rel="noopener noreferrer" :aria-label="link.name" :title="link.name" class="pill-control">
             <img :src="link.icon" width="18" height="18" alt="" />
           </a>
         </div>
@@ -14,7 +14,7 @@
       <div class="hero-copy">
         <div class="about-content">
           <div v-if="aboutMe" class="about-me" v-html="aboutMe"></div>
-          <p v-else-if="loadError" role="alert">The biography couldn't be loaded. <button class="text-button" @click="getMarkdown">Try again</button></p>
+          <p v-else-if="loadError" role="alert">The biography couldn't be loaded. <button class="pill-control" @click="getMarkdown">Try again</button></p>
           <p v-else role="status">Loading biography…</p>
         </div>
       </div>
@@ -56,32 +56,29 @@ export default {
 </script>
 
 <style scoped>
-.profile { padding-top: 36px; margin-bottom: var(--section-gap); }
-.hero { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; align-items: start; }
+.hero { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 32px; align-items: start; }
 .profile-identity { min-width: 0; }
-.hero-copy { min-width: 0; grid-column: 2; grid-row: 1; }
-.social-links { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
-.social-links a { display: grid; place-items: center; flex: 0 1 36px; height: 40px; border-radius: var(--control-radius); }
-.social-links a:hover { background: var(--surface-soft); transform: translateY(-2px); }
+.hero-copy { min-width: 0; }
+.social-links { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+.social-links a { width: 36px; padding: 0; border-color: transparent; background: transparent; }
+@media (hover: hover) {
+  .social-links a:hover { border-color: #c0cceb; background: #f3f7fe; }
+}
 .social-links img { opacity: .82; }
 .portrait { border-radius: var(--radius); overflow: hidden; aspect-ratio: 5 / 6; background: var(--surface-soft); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
-.about-content { font-size: 15px; line-height: 1.75; }
-.about-me ::v-deep p { margin-bottom: 14px; }
+.about-content { max-width: 52rem; line-height: 1.65; }
+.about-me ::v-deep p { margin-bottom: 12px; }
 .about-me ::v-deep a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .about-me ::v-deep p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) {
-  .profile { padding-top: 32px; }
-  .hero { grid-template-columns: 132px minmax(0, 1fr); gap: 26px; }
-}
-@media (max-width: 768px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .profile-identity { width: 132px; margin-inline: auto; }
-  .hero-copy { grid-column: 1; grid-row: 2; }
+  .hero { grid-template-columns: 120px minmax(0, 1fr); gap: 18px; }
 }
 @media (max-width: 600px) {
-  .profile { padding-top: 24px; }
-  .profile-identity { width: 150px; }
-  .portrait { width: 80px; max-width: 100%; margin-inline: auto; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .profile-identity { display: flex; align-items: center; gap: 12px; }
+  .portrait { width: 80px; }
+  .social-links { margin-top: 0; }
+  .social-links a { width: 40px; height: 40px; }
 }
 </style>
