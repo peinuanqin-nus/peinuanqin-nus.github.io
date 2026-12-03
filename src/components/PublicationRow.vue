@@ -68,20 +68,20 @@ export default {
 .document-preview { display: grid; place-items: center; aspect-ratio: 3 / 2; color: var(--muted); font-size: 34px; }
 .pub-meta { display: flex; flex-direction: column; min-width: 0; }
 .pub-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.5; margin: 0 0 5px; text-wrap: pretty; }
-.pub-authors { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.pub-authors { font-size: 14px; line-height: 1.5; }
 .pub-authors ::v-deep p { margin: 0; }
 .pub-authors ::v-deep strong { color: var(--text); font-weight: 600; }
 .pub-authors ::v-deep u { text-decoration: none; }
-.pub-venue { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.pub-venue { margin: 2px 0 0; font-size: 14px; line-height: 1.5; }
 .venue-abbreviation { white-space: nowrap; }
-.pub-award { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 500; margin: 0 0 3px; }
-.award-icon { display: inline-flex; color: var(--google-yellow); font-size: 15px; }
-.pub-labels { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 13px; color: var(--muted); }
+.pub-award { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; margin: 0 0 3px; }
+.award-icon { display: inline-flex; font-size: 15px; }
+.pub-labels { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 13px; }
 .project-label { color: var(--text); font-weight: 500; }
 .pub-actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 6px; gap: 8px; }
-.pub-actions .pill-control { min-width: 44px; min-height: 32px; padding: 4px 10px; }
-.action-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pub-abstract { grid-column: 2; padding-left: 12px; border-left: 2px solid var(--line); margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.pub-actions .pill-control { min-width: 44px; min-height: 28px; padding: 3px 8px; gap: 4px; font-size: 13px; }
+.action-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pub-abstract { grid-column: 2; padding-left: 12px; border-left: 2px solid var(--line); margin-top: 6px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .pub-abstract ::v-deep p { margin: 0; }
 @media (max-width: 900px) { .publication-row { grid-template-columns: 112px minmax(0, 1fr); } }
 @media (max-width: 600px) {
@@ -89,6 +89,6 @@ export default {
   .image-wrap { float: right; width: 80px; margin: 3px 0 8px 14px; }
   .pub-meta { display: block; }
   .pub-abstract { clear: both; }
-  .pub-actions .pill-control { min-height: 40px; }
+  .pub-actions .pill-control { min-height: 40px; border: 3px solid transparent; background-clip: padding-box; }
 }
 </style>

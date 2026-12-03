@@ -12,7 +12,7 @@
             <span v-else class="avatar-placeholder" aria-hidden="true">{{ person.initials }}</span>
           </span>
           <div class="person-info">
-            <p class="person-name">{{ person.name }}<i v-if="person.link" class="person-link-icon el-icon-top-right" aria-hidden="true"></i></p>
+            <p class="person-name">{{ person.name }}<i v-if="person.link" class="person-link-icon el-icon-link" aria-hidden="true"></i></p>
             <p class="person-role">{{ person.role }}</p>
           </div>
         </component>
@@ -243,7 +243,7 @@ export default {
 
 <style scoped>
 .collaborator-group + .collaborator-group { margin-top: 30px; }
-.group-description { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
+.group-description { font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
 .people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
 .person { display: flex; align-items: center; gap: 12px; padding: 9px 10px; color: var(--text); text-decoration: none; }
 .avatar-frame { display: block; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #eeeeee; }
@@ -256,7 +256,7 @@ export default {
 .person-info { min-width: 0; flex: 1; }
 .person-name { font-family: var(--font-body); font-size: 15px; font-weight: 500; margin: 0; line-height: 1.4; }
 .person-link-icon { margin-left: 4px; color: var(--muted); font-size: 12px; opacity: .65; }
-.person-role { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+.person-role { font-size: 13px; line-height: 1.45; margin: 0; }
 a.person:focus-visible { outline-offset: 2px; }
 a.person:focus-visible .person-name, a.person:focus-visible .person-link-icon { color: var(--accent); opacity: 1; }
 @media (hover: hover) {

@@ -60,16 +60,15 @@ export default {
 .profile-identity { min-width: 0; }
 .hero-copy { min-width: 0; }
 .social-links { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
-.social-links a { width: 36px; padding: 0; border-color: transparent; background: transparent; }
+.social-links a { width: 36px; padding: 0; border-color: transparent; background: transparent; color: var(--text); }
 @media (hover: hover) {
-  .social-links a:hover { border-color: #c0cceb; background: #f3f7fe; }
+  .social-links a:hover { border-color: var(--line); background: var(--surface-soft); }
 }
-.social-links img { opacity: .82; }
+.social-links img { filter: brightness(0); }
 .portrait { border-radius: var(--radius); overflow: hidden; aspect-ratio: 5 / 6; background: var(--surface-soft); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .about-content { max-width: 52rem; line-height: 1.65; }
 .about-me ::v-deep p { margin-bottom: 12px; }
-.about-me ::v-deep a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .about-me ::v-deep p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 120px minmax(0, 1fr); gap: 18px; }

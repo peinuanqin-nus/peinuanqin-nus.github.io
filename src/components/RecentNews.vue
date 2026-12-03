@@ -23,7 +23,7 @@
     <div class="awards-panel">
       <h2>Awards &amp; Honors</h2>
       <ul class="awards-list updates-list" tabindex="0" aria-label="Awards and honors, scroll for more">
-        <li v-for="(award, index) in awards" :key="index" class="award-item" :class="'award-' + award.color">
+        <li v-for="(award, index) in awards" :key="index" class="award-item">
           <details>
             <summary class="update-summary">
               <time :datetime="award.year">{{ award.year }}</time>
@@ -146,7 +146,6 @@ export default {
       awards: [
         {
           icon: "el-icon-trophy",
-          color: "yellow",
           title: "Research Achievement Award",
           year: "2026",
           description:
@@ -154,7 +153,6 @@ export default {
         },
         {
           icon: "el-icon-medal",
-          color: "blue",
           title: "CSCW 2026 Doctoral Consortium Selection",
           year: "2026",
           description:
@@ -162,7 +160,6 @@ export default {
         },
         {
           icon: "el-icon-trophy",
-          color: "green",
           title: "NUS Venture Initiation Programme (VIP)",
           year: "2025",
           description:
@@ -170,7 +167,6 @@ export default {
         },
         {
           icon: "el-icon-trophy",
-          color: "yellow",
           title: "Research Achievement Award",
           year: "2025",
           description:
@@ -178,7 +174,6 @@ export default {
         },
         {
           icon: "el-icon-medal",
-          color: "red",
           title: "CHI 2026 Best Paper Honorable Mention Award",
           year: "2026",
           description:
@@ -208,16 +203,16 @@ ol, ul { list-style: none; padding: 0; margin: 0; }
 .update-summary { display: grid; grid-template-columns: 48px minmax(0, 1fr); min-height: 40px; align-items: baseline; gap: 8px; padding-block: 8px; list-style: none; cursor: pointer; }
 .update-summary::-webkit-details-marker { display: none; }
 .update-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-time { color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+time { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .update-event { display: grid; grid-template-columns: 16px minmax(0, 1fr) 12px; gap: 8px; align-items: start; }
 .news-icon { color: var(--accent); font-size: 17px; line-height: 1.45; }
 .update-title { color: var(--text); font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.5; }
 .update-chevron { color: var(--muted); font-size: 12px; line-height: 2; transition: transform 160ms ease; }
 details[open] .update-chevron { transform: rotate(180deg); }
 @media (hover: hover) {
-  .update-summary:hover .update-title { color: var(--accent); }
+  .update-summary:hover { background: var(--surface-soft); }
 }
-.news-content, .award-desc { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 4px 20px 12px 80px; }
+.news-content, .award-desc { font-size: 14px; line-height: 1.55; margin: 4px 20px 12px 80px; }
 .news-content ::v-deep p { margin: 0 0 8px; }
 .news-content ::v-deep p:last-child { margin-bottom: 0; }
 .news-content ::v-deep ul { list-style: disc; padding-left: 18px; margin: 8px 0 0; }
@@ -226,13 +221,7 @@ details[open] .update-chevron { transform: rotate(180deg); }
 .news-content ::v-deep strong { color: var(--text); font-weight: 600; }
 .news-content ::v-deep em { font-style: italic; }
 .news-content ::v-deep em strong { font-weight: 600; }
-.news-content ::v-deep a { color: var(--accent); text-decoration: none; }
-.news-content ::v-deep a:hover { opacity: .72; }
-.award-yellow { --award-color: var(--google-yellow); }
-.award-blue { --award-color: var(--google-blue); }
-.award-green { --award-color: var(--google-green); }
-.award-red { --award-color: var(--google-red); }
-.award-icon { color: var(--award-color); font-size: 17px; }
+.award-icon { font-size: 17px; }
 .award-desc ::v-deep p { margin: 0; }
 .award-desc ::v-deep strong { font-weight: 600; }
 @media (max-width: 760px) {

@@ -176,14 +176,17 @@ export default {
 </script>
 
 <style scoped>
-.loading-research { color: var(--muted); margin: 0; }
+.loading-research { margin: 0; }
 .status-message { margin-bottom: 14px; }
 .status-message p { margin-bottom: 4px; }
 .research-heading { display: grid; grid-template-columns: max-content minmax(0, 450px); align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
 .research-heading h2 { margin: 0; }
 .filter-toolbar { display: flex; align-items: center; gap: 12px; }
 .search-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.search-field { flex: 1; min-width: 0; min-height: 40px; padding-block: 0; cursor: text; }
+.search-field { flex: 1; min-width: 0; min-height: 40px; padding-block: 0; border-color: var(--control-border); background: var(--surface); color: var(--text); cursor: text; }
+@media (hover: hover) {
+  .search-field:hover { background: var(--surface-soft); border-color: var(--muted); }
+}
 .search-field > span { color: var(--muted); font-size: 17px; }
 .search-field:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
 .search-input { width: 100%; min-width: 0; height: 35px; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 15px; }
@@ -202,7 +205,7 @@ export default {
 .filter-option input { width: 16px; height: 16px; margin: 0; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
 .clear-filter-button { width: 100%; margin-top: 6px; }
 @media (prefers-reduced-motion: no-preference) { .filter-arrow { transition: transform .2s ease; } }
-.empty-state { margin: 0; padding: 12px 0; color: var(--muted); font-size: 16px; }
+.empty-state { margin: 0; padding: 12px 0; font-size: 16px; }
 @media (max-width: 760px) {
   .research-heading { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
