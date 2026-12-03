@@ -3,8 +3,7 @@ name: Deploy Vue CLI to GitHub Pages
 on:
   push:
     branches:
-      - main
-      - new_with_ai
+      - new_after_CSCW2026
 
 jobs:
   build-and-deploy:
@@ -31,4 +30,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
-          cname: ''  # 如果你有自定义域名可以写在这里
+          cname: peinuanqin.com
