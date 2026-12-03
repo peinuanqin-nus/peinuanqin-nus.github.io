@@ -1,5 +1,5 @@
 <template>
-  <div class="project-panel" :aria-busy="isLoading ? 'true' : 'false'">
+  <div class="project-panel section-card" :aria-busy="isLoading ? 'true' : 'false'">
     <div v-if="isLoading" class="loading-research" role="status">
       <h2>Publications &amp; Projects</h2>
       <p>Loading research…</p>
@@ -192,15 +192,15 @@ export default {
 .filter-panel { margin-bottom: 28px; }
 .filter-toolbar { display: flex; align-items: flex-start; gap: 12px; }
 .search-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.search-field { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-soft); }
+.search-field { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .search-field > span { color: var(--muted); font-size: 17px; }
 .search-field:focus-within { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px rgba(0, 0, 0, .06); }
-.search-input { width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 15px; }
+.search-input { width: 100%; min-width: 0; height: 42px; padding: 0; border: 0; background: transparent; color: var(--text); font-size: 15px; }
 .search-input:focus-visible { outline: none; }
 .search-input::-webkit-search-cancel-button { cursor: pointer; filter: grayscale(1); opacity: .7; }
 .search-input::placeholder { color: var(--muted); opacity: 1; }
 .category-menu { position: relative; flex-shrink: 0; }
-.filter-toggle { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); list-style: none; cursor: pointer; font-size: var(--control-font-size); line-height: 1.4; font-weight: 500; }
+.filter-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); list-style: none; cursor: pointer; font-size: var(--control-font-size); line-height: 1.4; font-weight: 500; }
 .filter-toggle::-webkit-details-marker { display: none; }
 .filter-toggle:hover { border-color: var(--muted); }
 .filter-toggle.active { color: var(--button-text); background: var(--button-bg); border-color: var(--button-bg); }

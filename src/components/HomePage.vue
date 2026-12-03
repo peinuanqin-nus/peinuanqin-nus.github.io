@@ -21,21 +21,16 @@
       <section id="profile" class="profile-section" aria-label="Profile" tabindex="-1">
         <ProfilePanel />
       </section>
-      <section id="projects" class="page-section" aria-label="Projects" tabindex="-1">
-        <ProjectPanel />
-      </section>
       <section id="recent_news" v-reveal class="page-section" aria-label="Recent News" tabindex="-1">
         <RecentNews />
+      </section>
+      <section id="projects" class="page-section" aria-label="Projects" tabindex="-1">
+        <ProjectPanel />
       </section>
       <section id="collaborators" v-reveal class="page-section" aria-label="Collaborators" tabindex="-1">
         <CollaboratorPanel />
       </section>
     </main>
-    <footer class="site-footer page-width">
-      <span>Peinuan Qin</span>
-      <span>Human-AI Interaction Research</span>
-      <button class="text-button" @click="scrollToSection('profile')">Back to top <span aria-hidden="true">↑</span></button>
-    </footer>
   </div>
 </template>
 
@@ -55,8 +50,8 @@ export default {
       activeSection: 'profile',
       sections: [
         { id: 'profile', label: 'Profile' },
-        { id: 'projects', label: 'Projects' },
         { id: 'recent_news', label: 'Recent News' },
+        { id: 'projects', label: 'Projects' },
         { id: 'collaborators', label: 'Collaborators' }
       ]
     };

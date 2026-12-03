@@ -1,5 +1,5 @@
 <template>
-  <div class="collaborator-panel">
+  <div class="collaborator-panel section-card">
     <div class="section-heading">
       <h2>Collaborators</h2>
     </div>
@@ -11,12 +11,14 @@
       <div class="people-grid">
         <component v-for="person in group.people" :key="person.name" :is="person.link ? 'a' : 'div'" :href="person.link || null" :target="person.link ? '_blank' : null" :rel="person.link ? 'noopener noreferrer' : null" class="person">
           <span class="avatar-frame">
-            <img :src="person.avatar" width="56" height="56" alt="" loading="lazy" class="avatar" :class="[person.avatarClass, { 'avatar-top': person.avatarPosition === 'top' }]" />
+            <img v-if="person.avatar" :src="person.avatar" width="56" height="56" alt="" loading="lazy" class="avatar" :class="[person.avatarClass, { 'avatar-top': person.avatarPosition === 'top' }]" />
+            <span v-else class="avatar-placeholder" aria-hidden="true">{{ person.initials }}</span>
           </span>
           <div class="person-info">
-            <p class="person-name">{{ person.name }}<span v-if="person.link" class="person-arrow" aria-hidden="true">↗</span></p>
+            <p class="person-name">{{ person.name }}</p>
             <p class="person-role">{{ person.role }}</p>
           </div>
+          <i v-if="person.link" class="person-link-icon el-icon-top-right" aria-hidden="true"></i>
         </component>
       </div>
     </div>
@@ -125,7 +127,7 @@ export default {
         {
           name: "Yan Liu",
           role: "PhD Candidate, NUS Information System and Analytic",
-          avatar: "/collaborators/jiayizhu.png",
+          initials: "YL",
           link: ""
         },
         {
@@ -147,11 +149,10 @@ export default {
           link: "https://junti.space/"
         },
         {
-          name: "Zhixing Liu",
-          role: "Research collaborator, NUS Computing",
-          avatar: "/collaborators/zhixing-cscw.jpeg",
-          avatarClass: "avatar-zhixing",
-          link: ""
+          name: "Shiwei Wu",
+          role: "PhD Student, NUS Computing",
+          avatar: "/collaborators/shiwei.jpg",
+          link: "https://shionming.github.io/shiweiwu.github.io/"
         },
         {
           name: "Ann Chen",
@@ -187,6 +188,13 @@ export default {
           link: ""
         },
         {
+          name: "Zhixing Liu",
+          role: "Research collaborator, NUS Computing",
+          avatar: "/collaborators/zhixing-cscw.jpeg",
+          avatarClass: "avatar-zhixing",
+          link: ""
+        },
+        {
           name: "Kaijun Wang",
           role: "Undergraduate Student, Computer Science, Shanghai Jiao Tong University",
           avatar: "/collaborators/kaijunwang.png",
@@ -195,8 +203,20 @@ export default {
         {
           name: "Jiayi Zhu",
           role: "Undergraduate Student, Yale-NUS",
-          avatar: "/collaborators/jiayizhu.png",
+          initials: "JZ",
           link: "mailto:jiayizhu@u.yale-nus.edu.sg"
+        },
+        {
+          name: "Jiaming Li",
+          role: "Master's Student, NUS",
+          initials: "JL",
+          link: ""
+        },
+        {
+          name: "Guoyu Yin",
+          role: "Master's Student, NUS",
+          initials: "GY",
+          link: ""
         }
       ]
     };
@@ -226,30 +246,37 @@ export default {
 </script>
 
 <style scoped>
-.collaborator-panel { border-top: 1px solid var(--line); padding-top: 40px; }
 .collaborator-group + .collaborator-group { margin-top: 40px; }
 .group-heading { margin-bottom: 24px; }
 h3 { margin-bottom: 7px; }
-.group-heading > p { color: var(--muted); font-size: 15px; margin: 0; max-width: 66ch; }
-.people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.person { display: flex; align-items: flex-start; gap: 14px; padding: 18px; color: var(--text); text-decoration: none; border: 1px solid #ededed; border-radius: var(--radius); background: #fafafa; }
+.group-heading > p { color: var(--muted); font-size: 14px; margin: 0; max-width: 66ch; }
+.people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+.person { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 16px 12px; border-radius: 12px; color: var(--text); text-decoration: none; }
 .avatar-frame { display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #eeeeee; }
 .avatar { width: 100%; height: 100%; object-fit: cover; }
+.avatar-placeholder { display: grid; place-items: center; width: 100%; height: 100%; background: var(--surface); color: var(--accent); font-size: 18px; font-weight: 500; }
 .avatar-top { object-position: center 24%; }
 /* Match the portrait crops on the CSCW presentation's author slide. */
 .avatar-jiting { transform: scale(2.173913); transform-origin: 50% 25.925926%; }
 .avatar-zhixing { transform: scale(1.5625); transform-origin: 50% 4.166667%; }
-.person-info { min-width: 0; }
-.person-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; margin: 0 0 4px; line-height: 1.4; }
-.person-arrow { display: inline-block; margin-left: 7px; color: var(--muted); font-size: 12px; }
-.person-role { font-size: 14px; line-height: 1.65; color: var(--muted); margin: 0; }
-a.person:hover .person-name { color: var(--accent); }
-a.person:hover .person-arrow { color: var(--accent); }
-a.person:hover { background: var(--surface); border-color: #dcdcdc; }
+.person-info { min-width: 0; flex: 1; }
+.person-name { font-family: var(--font-body); font-size: 15px; font-weight: 500; margin: 0 0 4px; padding-right: 18px; line-height: 1.4; }
+.person-link-icon { position: absolute; top: 20px; right: 12px; color: var(--muted); font-size: 13px; opacity: .55; }
+.person-role { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0; }
+a.person:focus-visible { background: var(--page-bg); box-shadow: 0 4px 16px rgba(30, 35, 40, .07); outline-offset: 3px; }
+a.person:focus-visible .person-name, a.person:focus-visible .person-link-icon { color: var(--accent); opacity: 1; }
+a.person:active { background: var(--surface-soft); box-shadow: 0 1px 5px rgba(30, 35, 40, .06); }
+@media (hover: hover) {
+  .person:hover { background: var(--page-bg); box-shadow: 0 4px 16px rgba(30, 35, 40, .07); }
+  a.person:hover .person-name, a.person:hover .person-link-icon { color: var(--accent); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .person { transition: background-color .18s ease, box-shadow .18s ease; }
+  .person-link-icon { transition: color .18s ease, opacity .18s ease; }
+}
 @media (max-width: 900px) { .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
-  .collaborator-panel { padding-top: 32px; }
-  .people-grid { grid-template-columns: 1fr; gap: 12px; }
+  .people-grid { grid-template-columns: 1fr; }
   .person { gap: 16px; }
 }
 </style>

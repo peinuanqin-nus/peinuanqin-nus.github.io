@@ -1,6 +1,6 @@
 Peinuan Qin is a third-year **PhD candidate in Computer Science** at the National University of Singapore (NUS) and a member of the [AI4SG](https://www.ai4sg.org/) Lab, supervised by [Prof. Yi-Chieh Lee (EJ)](https://www.comp.nus.edu.sg/cs/people/yclee/).
 
-Peinuan's research focuses on **human-AI interaction (HAI)**, with an emphasis on designing **human-centered AI systems** that support **communication, learning, creation**, and **social good**.
+Peinuan's research focuses on **human-AI interaction (HAI)**, with an emphasis on designing **human-centered AI systems** that support <strong class="google-blue">communication</strong>, <strong class="google-green">learning</strong>, <strong class="google-red">creation</strong>, and <strong class="google-yellow">social good</strong>.
 
 Alongside academic research, Peinuan explores entrepreneurial opportunities related to this work, with initial support from the Venture Initiation Programme (VIP@SoC) Award (2025).
 
